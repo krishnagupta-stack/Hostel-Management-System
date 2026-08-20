@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hostel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Login Page -->
+    <div class="login-container" id="loginPage">
+        <div class="login-box">
+            <h1>Hostel Management</h1>
+            <p>Student Login</p>
+
+            <input type="email" id="loginEmail" placeholder="Enter Email">
+            <input type="password" id="loginPassword" placeholder="Enter Password">
+
+            <button onclick="login()">Login</button>
+
+            <p id="loginMessage"></p>
+
+            <p>
+                Don't have an account?
+                <a href="#" onclick="showRegister()">Register</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Registration Page -->
+    <div class="login-container hidden" id="registerPage">
+        <div class="login-box">
+            <h1>Student Registration</h1>
+
+            <input type="text" id="regName" placeholder="Student Name">
+            <input type="email" id="regEmail" placeholder="Email">
+            <input type="password" id="regPassword" placeholder="Password">
+
+            <button onclick="register()">Register</button>
+
+            <p id="registerMessage"></p>
+
+            <p>
+                Already registered?
+                <a href="#" onclick="showLogin()">Login</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" class="hidden">
+
+        <header>
+            <h2>Hostel Management System</h2>
+            <button onclick="logout()">Logout</button>
+        </header>
+
+        <div class="container">
+
+            <!-- Dashboard Cards -->
+            <div class="cards">
+                <div class="card">
+                    <h3>Total Students</h3>
+                    <p id="totalStudents">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Rooms</h3>
+                    <p id="totalRooms">20</p>
+                </div>
+
+                <div class="card">
+                    <h3>Allocated Rooms</h3>
+                    <p id="allocatedRooms">0</p>
+                </div>
+
+                <div class="card">
+                    <h3>Total Fees</h3>
+                    <p id="totalFees">₹0</p>
+                </div>
+            </div>
+
+            <!-- Student Registration -->
+            <section>
+                <h2>Add Student</h2>
+
+                <div class="form">
+                    <input type="text" id="studentName" placeholder="Student Name">
+                    <input type="text" id="studentRoll" placeholder="Roll Number">
+                    <input type="text" id="studentCourse" placeholder="Course">
+                    <input type="text" id="studentRoom" placeholder="Room Number">
+                    <input type="number" id="studentFee" placeholder="Fee">
+
+                    <button onclick="addStudent()">Add Student</button>
+                </div>
+            </section>
+
+            <!-- Student Records -->
+            <section>
+                <h2>Student Records</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Roll No.</th>
+                            <th>Course</th>
+                            <th>Room</th>
+                            <th>Fee</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="studentTable">
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Hostel Information -->
+            <section>
+                <h2>Hostel Information</h2>
+
+                <div class="hostel-info">
+                    <p><strong>Hostel Name:</strong> ABC Boys Hostel</p>
+                    <p><strong>Total Rooms:</strong> 20</p>
+                    <p><strong>Available Rooms:</strong> <span id="availableRooms">20</span></p>
+                    <p><strong>Warden:</strong> Mr. Sharma</p>
+                    <p><strong>Contact:</strong> 9876543210</p>
+                </div>
+            </section>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
